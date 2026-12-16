@@ -11,7 +11,7 @@
  * 5. Copia la URL que termina en /exec y pásala para ponerla en la página.
  *
  * Cada vez que alguien llena el formulario de la página llega una fila a CONTACTOS,
- * el TABLERO se actualiza solo y te llega un correo de aviso.
+ * y el TABLERO se actualiza solo.
  */
 
 const HOJA = { datos: 'CONTACTOS', tablero: 'TABLERO', hoy: 'SEGUIMIENTO HOY', listas: 'LISTAS' };
@@ -105,13 +105,6 @@ function guardarContacto_(d) {
   fila[C['Respuestas'] - 1] = t_(d.respuestas);
   fila[C['Página'] - 1] = t_(d.pagina);
   sh.appendRow(fila);
-
-  // Aviso por correo al dueño de la hoja (gratis, con la cuenta de Google)
-  try {
-    const yo = Session.getEffectiveUser().getEmail();
-    if (yo) MailApp.sendEmail(yo, `🟢 Nuevo contacto KUMMENTO: ${d.nombre} (${prioridad})`,
-      `${d.nombre} · WhatsApp ${tel} · ${d.email}\n${d.resultado}\n${d.resumen}\n\nEscribirle: https://wa.me/52${tel}\nTablero: ${ss.getUrl()}`);
-  } catch (x) { /* sin permiso de correo: se ignora */ }
 }
 
 // Texto seguro: corta largo y evita que algo empiece con = + - @ (se tomaría como fórmula)

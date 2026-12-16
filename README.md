@@ -21,7 +21,7 @@ En `assets/obras/`, sacadas de `G:\Mi unidad\04 KM\03 MICROCEMENTO\03 FOTOGRAFIA
 
 ## Tablero en Google Sheets (gratis)
 
-`apps-script.gs` arma solo el tablero: hojas **TABLERO** (indicadores y gráficas), **CONTACTOS** (con etapa, próxima acción, fecha y monto), **SEGUIMIENTO HOY** y un aviso por correo con cada contacto nuevo.
+`apps-script.gs` arma solo el tablero: hojas **TABLERO** (indicadores y gráficas), **CONTACTOS** (con etapa, próxima acción, fecha y monto) y **SEGUIMIENTO HOY**.
 
 1. Abre **https://script.new** con tu cuenta de Google (en la computadora).
 2. Borra lo que haya, pega `apps-script.gs` y guarda.
