@@ -29,6 +29,16 @@ En `assets/obras/`, sacadas de `G:\Mi unidad\04 KM\03 MICROCEMENTO\03 FOTOGRAFIA
 4. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: *Yo*. Acceso: *Cualquier persona*.
 5. Copia la URL que termina en `/exec` y ponla en `SHEET_URL` de `assets/config.js`.
 
+**Para actualizar el código ya instalado:** pega el nuevo, guarda, ejecuta **instalar** otra vez (no borra contactos) y luego *Implementar → Gestionar implementaciones → editar → Nueva versión*. La URL no cambia.
+
+Personalizado para KUMMENTO:
+
+- **💬 Escribir** abre WhatsApp con el mensaje de la próxima acción ya escrito (nombre, espacio, tono, promoción). Los textos se cambian en la hoja **MENSAJES**.
+- Al cambiar la **Etapa** se ponen solas la próxima acción y su fecha (Ganado → pedir reseña a los 15 días).
+- Menú **KUMMENTO → ✓ Ya le escribí** avanza el seguimiento del renglón: día 1 → 3 → 7 → 14 → Perdido (No contestó).
+- Marca a quien vuelve a escribir (mismo WhatsApp), logo en el TABLERO y gráfica de motivos de pérdida.
+- Los datos de marca (promoción, vigencia, firma) están en `MARCA` al inicio del script.
+
 ## Ver en tu computadora
 
 ```
