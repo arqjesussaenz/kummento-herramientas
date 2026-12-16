@@ -23,9 +23,9 @@ En `assets/obras/`, sacadas de `G:\Mi unidad\04 KM\03 MICROCEMENTO\03 FOTOGRAFIA
 
 `apps-script.gs` arma solo el tablero: hojas **TABLERO** (indicadores y gráficas), **CONTACTOS** (con etapa, próxima acción, fecha y monto), **SEGUIMIENTO HOY** y un aviso por correo con cada contacto nuevo.
 
-1. Crea una hoja de Google en blanco: **KUMMENTO CLIENTES**.
-2. **Extensiones → Apps Script**, borra lo que haya, pega `apps-script.gs` y guarda.
-3. Elige la función **instalar** y presiona **▶ Ejecutar** (acepta los permisos).
+1. Abre **https://script.new** con tu cuenta de Google (en la computadora).
+2. Borra lo que haya, pega `apps-script.gs` y guarda.
+3. Elige la función **instalar** y presiona **▶ Ejecutar** (acepta los permisos). Crea sola la hoja **KUMMENTO CLIENTES** y deja la liga en el registro de ejecución.
 4. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: *Yo*. Acceso: *Cualquier persona*.
 5. Copia la URL que termina en `/exec` y ponla en `SHEET_URL` de `assets/config.js`.
 

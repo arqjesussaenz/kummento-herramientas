@@ -1,9 +1,11 @@
 /**
  * KUMMENTO · Tablero de clientes en Google Sheets (gratis)
  * ---------------------------------------------------------
- * 1. Crea una hoja de Google en blanco llamada "KUMMENTO CLIENTES".
- * 2. Extensiones → Apps Script → borra todo y pega este archivo → Guardar.
+ * 1. Abre https://script.new (con tu cuenta de Google, en la computadora).
+ * 2. Borra todo, pega este archivo y guarda (💾).
  * 3. Elige la función "instalar" arriba y presiona ▶ Ejecutar (acepta los permisos).
+ *    El script CREA SOLO la hoja "KUMMENTO CLIENTES" en tu Drive y deja su liga en el registro.
+ *    (También funciona pegado en Extensiones → Apps Script de una hoja ya creada.)
  * 4. Implementar → Nueva implementación → Tipo: Aplicación web
  *      Ejecutar como: Yo · Quién tiene acceso: Cualquier persona → Implementar.
  * 5. Copia la URL que termina en /exec y pásala para ponerla en la página.
@@ -27,6 +29,19 @@ const NOMBRES = {
   claro: 'Claro', gris: 'Gris suave', oscuro: 'Oscuro', calido: 'Cálido',
   chico: 'Pequeño (≤10 m²)', mediano: 'Mediano (10–30 m²)', grande: 'Grande (30–80 m²)', obra: 'Obra (+80 m²)',
 };
+
+// =============== LA HOJA ===============
+// Si el script está dentro de una hoja, usa esa; si no, crea "KUMMENTO CLIENTES" una vez y la recuerda.
+function ss_() {
+  const activa = SpreadsheetApp.getActiveSpreadsheet();
+  if (activa) return activa;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET_ID');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (x) { /* se borró: crear otra */ } }
+  const nueva = SpreadsheetApp.create('KUMMENTO CLIENTES');
+  props.setProperty('SHEET_ID', nueva.getId());
+  return nueva;
+}
 
 // =============== MENÚ ===============
 function onOpen() {
@@ -56,7 +71,7 @@ function doGet() {
 }
 
 function guardarContacto_(d) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   const sh = ss.getSheetByName(HOJA.datos) || (instalar(), ss.getSheetByName(HOJA.datos));
   let r = {};
   try { r = JSON.parse(d.respuestas || '{}'); } catch (x) { r = {}; }
@@ -95,7 +110,7 @@ function guardarContacto_(d) {
   try {
     const yo = Session.getEffectiveUser().getEmail();
     if (yo) MailApp.sendEmail(yo, `🟢 Nuevo contacto KUMMENTO: ${d.nombre} (${prioridad})`,
-      `${d.nombre} · WhatsApp ${tel} · ${d.email}\n${d.resultado}\n${d.resumen}\n\nEscribirle: https://wa.me/52${tel}\nTablero: ${SpreadsheetApp.getActiveSpreadsheet().getUrl()}`);
+      `${d.nombre} · WhatsApp ${tel} · ${d.email}\n${d.resultado}\n${d.resumen}\n\nEscribirle: https://wa.me/52${tel}\nTablero: ${ss.getUrl()}`);
   } catch (x) { /* sin permiso de correo: se ignora */ }
 }
 
@@ -107,7 +122,7 @@ function t_(v) {
 
 // =============== INSTALACIÓN ===============
 function instalar() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   ss.setSpreadsheetLocale('es_MX');
   ss.setSpreadsheetTimeZone('America/Mexico_City');
   hojaListas_(ss);
@@ -116,8 +131,9 @@ function instalar() {
   hojaTablero_(ss);
   const sobra = ss.getSheetByName('Hoja 1') || ss.getSheetByName('Sheet1');
   if (sobra && ss.getSheets().length > 1 && sobra.getLastRow() === 0) ss.deleteSheet(sobra);
-  ss.setActiveSheet(ss.getSheetByName(HOJA.tablero));
-  ss.moveActiveSheet(1);
+  try { ss.setActiveSheet(ss.getSheetByName(HOJA.tablero)); ss.moveActiveSheet(1); } catch (x) { /* abierta por id */ }
+  Logger.log('✅ Tablero listo. Ábrelo aquí: ' + ss.getUrl());
+  return ss.getUrl();
 }
 
 function hoja_(ss, nombre) {
@@ -302,5 +318,6 @@ function probar() {
     resumen: 'Espacio: Cocina o barra | Tono: Oscuro | Tamaño: Mediano', respuestas: JSON.stringify({ espacio: 'cocina', tono: 'oscuro', tam: 'mediano' }),
     pagina: 'prueba',
   });
-  SpreadsheetApp.getActiveSpreadsheet().toast('Se agregó un contacto de prueba en CONTACTOS. Bórralo cuando quieras.', 'KUMMENTO', 6);
+  try { ss_().toast('Se agregó un contacto de prueba en CONTACTOS. Bórralo cuando quieras.', 'KUMMENTO', 6); } catch (x) { /* sin hoja abierta */ }
+  Logger.log('✅ Contacto de prueba agregado: ' + ss_().getUrl());
 }
