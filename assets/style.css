@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Inter:wght@400;500;600&display=swap');
 
 :root {
-  --ink: #141414;
-  --ink-2: #4a4a4a;
+  --ink: #2f2d2a;
+  --ink-2: #4f4c47;
   --muted: #7a7a7a;
-  --sage: #d9ece3;
-  --sage-deep: #5f8f7b;
-  --sand: #ede5d9;
-  --sand-deep: #a88f6c;
+  --sage: #efe5d6;            /* chukum claro (antes salvia) */
+  --sage-deep: #7d6040;       /* chukum oscuro (antes salvia fuerte) */
+  --sand: #f4efe7;            /* crema */
+  --sand-deep: #a9845a;       /* chukum */
   --paper: #ffffff;
-  --line: #e2ddd4;
+  --line: #e4ddd2;
   --ok: #3f7d5f;
   --warn: #b7862b;
   --bad: #b2473e;
@@ -27,7 +27,7 @@ img { max-width: 100%; display: block; }
 .top { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
 .top .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .top .marca img { width: 34px; height: 34px; object-fit: contain; }
-.top .marca span { font-family: var(--display); letter-spacing: .28em; font-size: 1rem; }
+.top .marca span { font-family: var(--display); font-weight: 600; letter-spacing: .08em; font-size: 1.05rem; color: #3d3b38; }
 .top .spacer { flex: 1; }
 .top a.volver { font-size: .85rem; color: var(--ink-2); text-decoration: none; }
 
@@ -109,7 +109,7 @@ table.qty td.n { text-align: right; white-space: nowrap; font-weight: 600; }
 table.qty th { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; }
 .semaforo { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; padding: 6px 14px; border-radius: 99px; background: #fff; }
 .semaforo i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-.promo { border: 1.5px dashed var(--sage-deep); background: #f3faf6; border-radius: var(--radius); padding: 20px 22px; margin: 18px 0; }
+.promo { border: 1.5px dashed var(--sage-deep); background: #faf6ef; border-radius: var(--radius); padding: 20px 22px; margin: 18px 0; }
 .promo .eyebrow { margin-bottom: 6px; }
 .promo h3 { margin-bottom: 4px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
