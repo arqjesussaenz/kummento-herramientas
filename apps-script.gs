@@ -40,7 +40,8 @@ const ACCIONES = ['Mensaje personal (día 1)', 'Enviar foto de obra (día 3)', '
 const MOTIVOS = ['Precio', 'No contestó', 'Compró con otro', 'Pospuso el proyecto', 'No era cliente (solo veía)', 'Fuera de zona', 'Otro'];
 const COLS = ['Fecha', 'Herramienta', 'Nombre', 'Correo', 'WhatsApp', 'Ciudad', 'Espacio', 'Tono', 'Tamaño', 'Prioridad', 'Resultado', 'Etapa', 'Próxima acción', 'Fecha acción', 'Monto cotizado', 'Notas', 'Motivo de pérdida', 'Escribir', 'Resumen', 'Respuestas', 'Página', 'Liga WhatsApp'];
 const C = Object.fromEntries(COLS.map((c, i) => [c, i + 1])); // número de columna por nombre
-const COLOR = { tinta: '#141414', salvia: '#d9ece3', salviaFuerte: '#5f8f7b', arena: '#ede5d9', arenaFuerte: '#a88f6c', linea: '#e2ddd4', rojo: '#f6dcd9', verde: '#dcefe3', ambar: '#f8ecd2' };
+// Colores de la marca (logo 2026): carbón, chukum y crema. El verde es de + arquitectura.
+const COLOR = { tinta: '#3d3b38', salvia: '#efe5d6', salviaFuerte: '#7d6040', arena: '#f4efe7', arenaFuerte: '#a9845a', linea: '#e4ddd2', rojo: '#f6dcd9', verde: '#dcefe3', ambar: '#f8ecd2' };
 
 // Mensajes de WhatsApp por acción. Se copian a la hoja MENSAJES y ahí se pueden editar.
 // Comodines: {nombre} {espacio} {tono} {tamaño} {resultado} {promo} {vigencia} {firma} {pagina}
@@ -521,8 +522,8 @@ function hojaTablero_(ss) {
     Object.entries(opciones || {}).forEach(([k, v]) => { b = b.setOption(k, v); });
     sh.insertChart(b.build());
   };
-  g(sh.getRange(t0 + 1, 2, ETAPAS.length + 1, 2), Charts.ChartType.BAR, 'Embudo de ventas', 2, 15, { colors: [COLOR.salviaFuerte] });
-  g(sh.getRange(t0 + 1, 5, 7, 2), Charts.ChartType.PIE, '¿Qué quieren transformar?', 17, 15, { pieHole: 0.5, colors: ['#5f8f7b', '#a88f6c', '#141414', '#9cc5b2', '#d8c3a5', '#7a7a7a'] });
+  g(sh.getRange(t0 + 1, 2, ETAPAS.length + 1, 2), Charts.ChartType.BAR, 'Embudo de ventas', 2, 15, { colors: [COLOR.arenaFuerte] });
+  g(sh.getRange(t0 + 1, 5, 7, 2), Charts.ChartType.PIE, '¿Qué quieren transformar?', 17, 15, { pieHole: 0.5, colors: ['#a9845a', '#3d3b38', '#d6bc98', '#7d6040', '#8a8782', '#c4c1bb'] });
   g(sh.getRange(d0 + 1, 2, 31, 2), Charts.ChartType.COLUMN, 'Contactos por día', 32, 15, { colors: [COLOR.tinta] });
 
   sh.setTabColor(COLOR.tinta);
