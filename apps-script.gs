@@ -28,7 +28,7 @@ const MARCA = {
   nombre: 'KUMMENTO',
   firma: 'Equipo KUMMENTO',
   pagina: 'https://arqjesussaenz.github.io/kummento-herramientas/',
-  logo: 'https://arqjesussaenz.github.io/kummento-herramientas/assets/logo.png',
+  logo: 'https://arqjesussaenz.github.io/kummento-herramientas/assets/logo.png?v=2026',
   promo: 'la muestra física se paga sola: lo que pagues por ella se descuenta completo de tu compra si compras dentro de 30 días',
   vigencia: 'Promoción válida hasta el 31 de diciembre de 2026.',
   vigenciaCorta: 'Promoción vigente al 31/12/2026',
