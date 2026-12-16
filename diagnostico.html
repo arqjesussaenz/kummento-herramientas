@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de superficie · KUMMENTO</title>
+<meta name="description" content="Revisa en 2 minutos si tu muro o piso está listo para chukum o microcemento, y qué preparación necesita.">
+<link rel="icon" href="assets/icono.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="header"></div>
+<main class="wrap">
+  <div class="eyebrow">Herramienta 3 · Diagnóstico de superficie</div>
+  <div id="app"></div>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const { esc } = KM;
+
+const SUP = { interior: 'Muro interior', fachada: 'Fachada o muro exterior', piso: 'Piso', humeda: 'Regadera o zona húmeda', barra: 'Barra o lavabo' };
+const BASE = { aplanado: 'Aplanado de cemento', block: 'Block o tabique sin aplanar', azulejo: 'Azulejo o loseta', concreto: 'Concreto o firme', yeso: 'Yeso o tablaroca', viejo: 'Chukum o pintura vieja' };
+
+KM.wizard({
+  tool: 'diagnostico',
+  toolName: 'Diagnóstico de superficie',
+  steps: [
+    { id: 'sup', type: 'single', title: '¿Qué superficie quieres recubrir?',
+      options: [
+        { value: 'interior', label: SUP.interior, icon: '▮' },
+        { value: 'fachada', label: SUP.fachada, icon: '🧱' },
+        { value: 'piso', label: SUP.piso, icon: '▬' },
+        { value: 'humeda', label: SUP.humeda, icon: '🚿' },
+        { value: 'barra', label: SUP.barra, icon: '🍳' },
+      ] },
+    { id: 'base', type: 'single', title: '¿Qué tiene hoy esa superficie?',
+      options: Object.entries(BASE).map(([value, label]) => ({ value, label })) },
+    { id: 'estado', type: 'multi', title: '¿Qué ves en la superficie?', help: 'Elige todas las que apliquen.',
+      options: [
+        { value: 'sano', label: 'Se ve sana y firme', icon: '✅' },
+        { value: 'fisuras', label: 'Fisuras finas', desc: 'Como un cabello', icon: '〰️' },
+        { value: 'grietas', label: 'Grietas abiertas', desc: 'Cabe una moneda', icon: '⚡' },
+        { value: 'hueco', label: 'Suena hueco o se desprende', desc: 'Al golpear con los nudillos', icon: '🔨' },
+        { value: 'polvo', label: 'Suelta polvo o arenilla', desc: 'Al pasar la mano', icon: '🌫️' },
+      ] },
+    { id: 'humedad', type: 'single', title: '¿Hay humedad?',
+      options: [
+        { value: 'no', label: 'No', icon: '☀️' },
+        { value: 'salitre', label: 'Manchas o salitre', desc: 'Polvo blanco, pintura que se ampolla', icon: '🧂' },
+        { value: 'activa', label: 'Filtración activa', desc: 'Se moja cuando llueve o hay fuga', icon: '💧' },
+      ] },
+    { id: 'nivel', type: 'single', title: '¿El piso está plano?', when: (a) => a.sup === 'piso',
+      options: [
+        { value: 'plano', label: 'Plano', desc: 'Una regla de 2 m asienta parejo' },
+        { value: 'poco', label: 'Pequeños desniveles', desc: 'Menos de 5 mm' },
+        { value: 'mucho', label: 'Desniveles notorios', desc: 'Charcos, escalones o más de 5 mm' },
+      ] },
+    { id: 'datos', type: 'fields', title: 'Tamaño y ubicación',
+      fields: [
+        { id: 'm2', label: 'Metros cuadrados aproximados', unit: 'm²' },
+        { id: 'zona', label: '¿Dónde está la obra?', type: 'select', options: [
+          { value: 'qro', label: 'Querétaro (zona metropolitana)' },
+          { value: 'bajio', label: 'Resto del Bajío (SMA, Celaya, SJR…)' },
+          { value: 'otro', label: 'Otro estado' },
+        ] },
+      ],
+      validate: (v) => (!(v.m2 > 0) ? 'Escribe los m² aproximados.' : '') },
+  ],
+
+  result(a) {
+    const est = a.estado || [];
+    const pasos = [];
+    let nivel = 0; // 0 verde, 1 amarillo, 2 rojo
+
+    if (a.humedad === 'activa') { nivel = 2; pasos.push('<b>Primero hay que eliminar la filtración</b> (origen de la fuga o del agua de lluvia). Ningún recubrimiento dura sobre humedad activa.'); }
+    if (a.humedad === 'salitre') { nivel = Math.max(nivel, 1); pasos.push('Retirar salitre y partes flojas, y aplicar <b>impermeabilizante cementoso</b> antes del acabado.'); }
+    if (est.includes('hueco')) { nivel = 2; pasos.push('<b>Retirar lo que suena hueco</b> y reponer con mortero; sobre una base suelta el acabado se desprende.'); }
+    if (est.includes('grietas')) { nivel = Math.max(nivel, 1); pasos.push('Abrir y rellenar las grietas, y reforzar con <b>malla de fibra de vidrio</b>. Si la grieta crece o atraviesa el muro, la revisa un técnico (puede ser estructural).'); }
+    if (est.includes('fisuras')) { nivel = Math.max(nivel, 1); pasos.push('Tratar las fisuras con <b>malla de fibra de vidrio</b> y una capa base con aditivo.'); }
+    if (est.includes('polvo')) { nivel = Math.max(nivel, 1); pasos.push('Consolidar la base: limpieza a fondo y <b>sellador o puente de adherencia</b> para que el acabado agarre.'); }
+
+    const porBase = {
+      aplanado: 'Aplanado en buen estado: base ideal. Limpieza y humedecer antes de la primera capa.',
+      block: 'Block sin aplanar: primero un <b>aplanado de mortero</b> (repellado) para dar una base pareja.',
+      azulejo: 'Sobre azulejo: limpiar y desengrasar, rellenar juntas y aplicar <b>puente de adherencia (Kimibond)</b>. Evita demoler.',
+      concreto: 'Concreto: <b>desbaste mecánico</b> para abrir el poro y quitar la lechada, antes del microcemento.',
+      yeso: 'Yeso o tablaroca: en zonas secas se usa un primario. <b>En zonas húmedas no se recomienda</b>: se cambia a base cementicia.',
+      viejo: 'Recubrimiento viejo: hay que <b>retirarlo o lijarlo</b> hasta llegar a una base firme.',
+    };
+    pasos.push(porBase[a.base]);
+    if (a.base === 'yeso' && (a.sup === 'humeda' || a.sup === 'fachada')) nivel = Math.max(nivel, 1);
+    if (a.base === 'viejo' || a.base === 'block') nivel = Math.max(nivel, 1);
+
+    if (a.sup === 'piso') {
+      if (a.nivel === 'poco') pasos.push('Pequeños desniveles: se corrigen con las capas base del sistema.');
+      if (a.nivel === 'mucho') { nivel = Math.max(nivel, 1); pasos.push('Desniveles notorios: aplicar <b>mortero nivelador o autonivelante</b> antes del microcemento.'); }
+    }
+    if (a.sup === 'humeda') pasos.push('Zona húmeda: el sistema lleva <b>impermeabilizante cementoso</b> en la base y <b>sellador hidrofugante</b> al final.');
+    if (a.sup === 'fachada') pasos.push('Fachada: sellador para exterior y revisión de pretiles y bajadas de agua para que el agua no se meta por arriba.');
+
+    const SEM = [
+      { t: 'Lista para recubrir', c: 'var(--ok)', d: 'Tu superficie está en buen estado. Con la preparación básica puede recibir chukum o microcemento.' },
+      { t: 'Necesita preparación', c: 'var(--warn)', d: 'Se puede recubrir, pero antes hay que preparar la base. Si se omite, el acabado puede fisurarse o desprenderse.' },
+      { t: 'Corregir antes de recubrir', c: 'var(--bad)', d: 'Hay un problema que debe resolverse primero. Te recomendamos una visita técnica antes de comprar material.' },
+    ][nivel];
+
+    const m2 = Number(a.datos.m2) || 0;
+    const visita = a.datos.zona === 'qro' ? 'diagnóstico presencial en tu obra' : 'diagnóstico por videollamada con fotos de tu superficie';
+
+    return {
+      title: SEM.t,
+      subtitle: esc(SEM.d),
+      priority: nivel === 2 ? 'ALTA (requiere visita)' : m2 >= 25 ? 'ALTA' : 'MEDIA',
+      summary: [`${SUP[a.sup]} · ${BASE[a.base]} · ${m2} m²`, `Semáforo: ${SEM.t}`, `Humedad: ${{ no: 'no', salitre: 'salitre', activa: 'filtración activa' }[a.humedad]}`],
+      html: `
+        <div class="box"><span class="semaforo"><i style="background:${SEM.c}"></i>${esc(SEM.t)}</span>
+          <p style="margin:12px 0 0">${esc(SUP[a.sup])} de <b>${esc(String(m2))} m²</b> sobre ${esc(BASE[a.base].toLowerCase())}.</p></div>
+        <div class="box"><h3>Preparación recomendada</h3><ol>${pasos.map((p) => `<li>${p}</li>`).join('')}</ol></div>
+        <div class="box"><h3>Siguiente paso</h3><p style="margin:0">Confirma este resultado con un <b>${esc(visita)}</b>: revisamos adherencia y humedad, medimos y te entregamos un <b>reporte en PDF</b> con el sistema, la lista de material y la cotización de aplicación.</p></div>`,
+      promo: {
+        title: 'Material + aplicación con garantía',
+        text: 'Si contratas el material y la aplicación con KUMMENTO, el costo del diagnóstico <b>se descuenta de tu obra</b>, tienes <b>descuento en la mano de obra</b> y <b>garantía extendida</b> por escrito.',
+        cta: 'Agendar mi diagnóstico',
+      },
+    };
+  },
+});
+</script>
+</body>
+</html>

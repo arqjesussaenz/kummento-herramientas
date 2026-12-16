@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KUMMENTO · Chukum & Microcemento · Encuentra tu acabado</title>
+<meta name="description" content="Toca 3 fotos y descubre el acabado continuo ideal para tu espacio: chukum o microcemento, con el material aproximado y una promoción para ti.">
+<meta property="og:title" content="KUMMENTO · Encuentra tu acabado en 3 fotos">
+<meta property="og:description" content="Chukum y microcemento en Querétaro. Toca 3 fotos y recibe tu recomendación.">
+<meta property="og:image" content="assets/obras/g-lavabos.jpg">
+<link rel="icon" href="assets/icono.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top" id="header-fijo">
+  <a class="marca" href="./"><img src="assets/icono.png" alt=""><span>KUMMENTO</span></a>
+  <span class="spacer"></span>
+  <a class="volver" href="#obras">Ver obras</a>
+</header>
+<div id="header" hidden></div>
+
+<section class="hero-foto">
+  <img src="assets/obras/g-lavabos.jpg" alt="Barra de lavabos en microcemento gris perla, obra de KUMMENTO en San Miguel de Allende">
+  <div class="txt">
+    <div class="eyebrow" style="color:#d9ece3">Chukum &amp; Microcemento · Querétaro</div>
+    <h1>Encuentra tu acabado en 3 fotos.</h1>
+    <p>Toca lo que te gusta y te decimos qué material usar, cuánto necesitas y qué promoción tienes.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div id="app"></div>
+
+  <section id="obras" style="margin-top:56px">
+    <div class="eyebrow">Obras KUMMENTO</div>
+    <h2>Así se ve en obra</h2>
+    <div class="galeria">
+      <figure><img src="assets/obras/g-bano-gris.jpg" alt="Baño con muros y lavabo de microcemento gris plata" loading="lazy"><figcaption>Baño · gris plata</figcaption></figure>
+      <figure><img src="assets/obras/g-barra-negra.jpg" alt="Barra de cocina en microcemento antracita" loading="lazy"><figcaption>Barra · antracita</figcaption></figure>
+      <figure><img src="assets/obras/g-barra-luz.jpg" alt="Barra de bar en microcemento gris plata con iluminación" loading="lazy"><figcaption>Bar · gris plata</figcaption></figure>
+      <figure><img src="assets/obras/g-bano-beige.jpg" alt="Baño en tonos claros con lavabo integrado" loading="lazy"><figcaption>Baño · tono claro</figcaption></figure>
+      <figure><img src="assets/obras/g-escalera-negra.jpg" alt="Escalera en microcemento gris acero" loading="lazy"><figcaption>Escalera · gris acero</figcaption></figure>
+      <figure><img src="assets/obras/escalera.jpg" alt="Escalera volada en microcemento blanco" loading="lazy"><figcaption>Escalera · blanco</figcaption></figure>
+      <figure><img src="assets/obras/exterior.jpg" alt="Fachada con volumen recubierto en gris" loading="lazy"><figcaption>Fachada · gris</figcaption></figure>
+      <figure><img src="assets/obras/g-muro.jpg" alt="Muro interior continuo en gris claro" loading="lazy"><figcaption>Muro · gris claro</figcaption></figure>
+      <figure><img src="assets/obras/alberca.jpg" alt="Alberca terminada en tono claro" loading="lazy"><figcaption>Alberca</figcaption></figure>
+    </div>
+  </section>
+
+  <p class="foot">KUMMENTO · Chukum &amp; Microcemento · Querétaro, México · <a href="privacidad.html">Aviso de privacidad</a></p>
+</main>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const { esc, fmt } = KM;
+const F = (n) => `assets/obras/${n}.jpg`;
+
+const ESPACIOS = {
+  bano: { label: 'Baño', desc: 'Muros, regadera y lavabo', img: F('bano'), prod: 'micro' },
+  cocina: { label: 'Cocina o barra', desc: 'Cubiertas e islas', img: F('cocina'), prod: 'micro' },
+  piso: { label: 'Pisos', desc: 'Sin juntas, sin demoler', img: F('piso'), prod: 'micro' },
+  escalera: { label: 'Escalera', desc: 'Huellas y peraltes', img: F('escalera'), prod: 'micro' },
+  exterior: { label: 'Fachada o muros', desc: 'Fachadas y muros exteriores', img: F('exterior'), prod: 'chukum' },
+  alberca: { label: 'Alberca o tina', desc: 'Acabado impermeable', img: F('alberca'), prod: 'chukum' },
+};
+const TONOS = {
+  claro: { label: 'Claro', desc: 'Blanco, hueso, arena', img: F('claro') },
+  gris: { label: 'Gris suave', desc: 'Gris perla, gris plata', img: F('gris') },
+  oscuro: { label: 'Oscuro', desc: 'Gris acero, antracita', img: F('oscuro') },
+  calido: { label: 'Cálido', desc: 'Tonos tierra y café', img: F('calido') },
+};
+const TAM = {
+  chico: { label: 'Pequeño', desc: 'Hasta 10 m² · un baño o una barra', min: 3, max: 10, icon: '▫️' },
+  mediano: { label: 'Mediano', desc: '10 a 30 m² · un piso o varios baños', min: 10, max: 30, icon: '◻️' },
+  grande: { label: 'Grande', desc: '30 a 80 m² · casa o local', min: 30, max: 80, icon: '⬜' },
+  obra: { label: 'Obra', desc: 'Más de 80 m² · desarrollo o comercio', min: 80, max: null, icon: '🏗️' },
+};
+const PROD = {
+  micro: { t: 'Microcemento', d: 'Capa continua de pocos milímetros, sin juntas. Resiste el uso diario y puede ir sobre el piso o el azulejo existente, sin demoler, si la base está sana.' },
+  chukum: { t: 'Chukum', d: 'Acabado artesanal de cal, natural y transpirable. Ideal para fachadas, muros exteriores, albercas y tinas: con su sellado resiste el agua y la intemperie.' },
+};
+
+KM.wizard({
+  tool: 'acabado',
+  toolName: 'Encuentra tu acabado',
+  steps: [
+    { id: 'espacio', type: 'single', title: '¿Qué quieres transformar?', help: 'Toca la foto.',
+      options: Object.entries(ESPACIOS).map(([value, o]) => ({ value, ...o })) },
+    { id: 'tono', type: 'single', title: '¿Qué tono te gusta?',
+      options: Object.entries(TONOS).map(([value, o]) => ({ value, ...o })) },
+    { id: 'tam', type: 'single', title: '¿Qué tan grande es?',
+      options: Object.entries(TAM).map(([value, o]) => ({ value, label: o.label, desc: o.desc, icon: o.icon })) },
+  ],
+
+  result(a) {
+    const e = ESPACIOS[a.espacio], t = TONOS[a.tono], z = TAM[a.tam], p = PROD[e.prod];
+    const k = 1.1; // 10 % de desperdicio
+    // Rendimientos de ficha técnica a 3 mm: chukum 3–4 m² por saco, microcemento 3.5 m² por saco
+    let material = '';
+    if (z.max) {
+      const sacos = e.prod === 'chukum'
+        ? [Math.ceil((z.min * k) / 4), Math.ceil((z.max * k) / 3)]
+        : [Math.ceil((z.min * k) / 3.5), Math.ceil((z.max * k) / 3.5)];
+      material = `Entre <b>${sacos[0]} y ${sacos[1]} sacos</b> de ${p.t.toLowerCase()} (20 kg), más sellador. Con tus medidas exactas te damos la cantidad precisa.`;
+    } else {
+      material = 'Para más de 80 m² preparamos una <b>cotización de obra</b> con precio por volumen.';
+    }
+    const fotos = [e.img, t.img, { micro: F('g-bano-gris'), chukum: F('g-muro') }[e.prod]];
+    const zonaHumeda = ['bano', 'alberca', 'exterior'].includes(a.espacio);
+
+    return {
+      title: `${p.t} ${t.label.toLowerCase()} para tu ${e.label.toLowerCase()}`,
+      subtitle: esc(p.d),
+      priority: a.tam === 'obra' || a.tam === 'grande' ? 'ALTA' : 'MEDIA',
+      summary: [`Espacio: ${e.label}`, `Tono: ${t.label} (${t.desc})`, `Tamaño: ${z.label} (${z.desc})`, `Recomendado: ${p.t}`],
+      html: `
+        <div class="res-fotos">${fotos.map((f) => `<img src="${f}" alt="">`).join('')}</div>
+        <div class="box"><h3>Lo que necesitas</h3>
+          <ul>
+            <li><b>${esc(p.t)}</b> en tono ${esc(t.desc.toLowerCase())}.</li>
+            <li>${material}</li>
+            <li>${zonaHumeda ? 'Sellador hidrofugante y barniz de protección, porque es zona de agua.' : 'Sellador de protección para que se limpie fácil.'}</li>
+          </ul></div>
+        <p class="mas-link">¿Ya tienes tus medidas? <a href="calculadora.html">Calcula tu material exacto</a> · ¿Tu superficie tiene grietas o humedad? <a href="diagnostico.html">Revísala aquí</a></p>`,
+      promo: {
+        title: 'La muestra se paga sola',
+        text: `Te llevamos una <b>muestra física en tono ${esc(t.label.toLowerCase())}</b> para que la veas y la toques en tu espacio. Lo que pagues por ella <b>se descuenta completo de tu compra</b> si compras dentro de los siguientes 30 días.`,
+      },
+      ctas: [
+        { label: 'Quiero que lo apliquen', interes: 'Material + aplicación KUMMENTO' },
+        { label: 'Solo quiero el material', interes: 'Solo material (lo aplica mi albañil o yo)' },
+      ],
+    };
+  },
+});
+</script>
+</body>
+</html>

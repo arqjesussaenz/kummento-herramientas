@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de material · KUMMENTO</title>
+<meta name="description" content="Calcula cuántos bultos de chukum o microcemento y cuánto sellador necesitas para tu proyecto.">
+<link rel="icon" href="assets/icono.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="header"></div>
+<main class="wrap">
+  <div class="eyebrow">Herramienta 2 · Calculadora de material</div>
+  <div id="app"></div>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const { esc, fmt } = KM;
+
+// Rendimientos de las fichas técnicas del fabricante (aproximados; varían con el espesor y la base):
+//  Chukum Kimiplaster: saco 20 kg = 3 a 4 m² a 3 mm
+//  Microcemento Kimitop: saco 20 kg = 3.5 m² a 3 mm
+//  Kimibond (puente de adherencia): 5 m² por litro
+//  Kimiacril (sellador acrílico): 5 a 6 m² por litro, por mano
+const R = { chukumMin: 3, chukumMax: 4, micro: 3.5, kimibond: 5, kimiacril: 5.5, manos: 2, desperdicio: 0.10 };
+
+function presentaciones(litros) {
+  if (litros <= 0) return '—';
+  const c19 = Math.floor(litros / 19);
+  const resto = litros - c19 * 19;
+  let g4 = Math.ceil(resto / 4);
+  let n19 = c19;
+  if (g4 * 4 >= 16) { n19 += 1; g4 = 0; } // cuatro galones o más: conviene otra cubeta
+  return [n19 ? `${n19} cubeta${n19 > 1 ? 's' : ''} de 19 L` : '', g4 ? `${g4} envase${g4 > 1 ? 's' : ''} de 4 L` : ''].filter(Boolean).join(' + ');
+}
+
+function escalon(m2) {
+  if (m2 <= 4) return 'hasta 4 m²';
+  if (m2 <= 25) return 'de 5 a 25 m²';
+  if (m2 <= 100) return 'de 26 a 100 m²';
+  return 'más de 100 m² (pregunta por precio de obra o desarrollo)';
+}
+
+KM.wizard({
+  tool: 'calculadora',
+  toolName: 'Calculadora de material',
+  steps: [
+    { id: 'producto', type: 'single', title: '¿Qué material vas a usar?', help: 'Si no sabes, elige la última opción y te lo asignamos por superficie.',
+      options: [
+        { value: 'chukum', label: 'Chukum', desc: 'Muros, fachadas, baños, albercas', icon: '🪨' },
+        { value: 'micro', label: 'Microcemento', desc: 'Pisos, escaleras, barras', icon: '◻️' },
+        { value: 'auto', label: 'No sé / los dos', desc: 'Chukum en muros y microcemento en lo demás', icon: '🤔' },
+      ] },
+    { id: 'm2', type: 'fields', title: '¿Cuántos metros cuadrados son?', help: 'Muros: largo × alto. Pisos: largo × ancho. Deja en blanco lo que no aplique.',
+      fields: [
+        { id: 'muros', label: 'Muros', unit: 'm²', hint: 'Resta puertas y ventanas grandes.' },
+        { id: 'piso', label: 'Piso', unit: 'm²' },
+        { id: 'barra', label: 'Barras, lavabos o repisas', unit: 'm²', hint: 'Incluye los cantos.' },
+        { id: 'escalera', label: 'Escalera', unit: 'm²', hint: 'Cada escalón: (huella + peralte) × ancho.' },
+      ],
+      validate: (v) => {
+        const t = ['muros', 'piso', 'barra', 'escalera'].reduce((s, k) => s + (Number(v[k]) || 0), 0);
+        if (t <= 0) return 'Escribe al menos una superficie en m².';
+        if (t > 5000) return 'Para más de 5,000 m² te preparamos una cotización de obra: escríbenos.';
+        return '';
+      } },
+    { id: 'base', type: 'single', title: '¿Sobre qué superficie se va a aplicar?',
+      options: [
+        { value: 'sana', label: 'Aplanado o concreto en buen estado', icon: '✅' },
+        { value: 'azulejo', label: 'Azulejo o loseta existente', desc: 'Sin demoler', icon: '🔲' },
+        { value: 'viejo', label: 'Chukum, pintura o recubrimiento viejo', icon: '🧽' },
+        { value: 'nose', label: 'No estoy seguro', icon: '❓' },
+      ] },
+    { id: 'agua', type: 'single', title: '¿Es zona húmeda?',
+      options: [
+        { value: 'si', label: 'Sí', desc: 'Regadera, alberca, exterior expuesto a lluvia', icon: '💧' },
+        { value: 'no', label: 'No', desc: 'Interior seco o salpicaduras ocasionales', icon: '☀️' },
+      ] },
+  ],
+
+  result(a) {
+    const m = Object.fromEntries(['muros', 'piso', 'barra', 'escalera'].map((k) => [k, Number(a.m2[k]) || 0]));
+    let chukum = 0, micro = 0;
+    if (a.producto === 'chukum') chukum = m.muros + m.piso + m.barra + m.escalera;
+    else if (a.producto === 'micro') micro = m.muros + m.piso + m.barra + m.escalera;
+    else { chukum = m.muros; micro = m.piso + m.barra + m.escalera; }
+    const total = chukum + micro;
+    const k = 1 + R.desperdicio;
+
+    const rows = [];
+    if (chukum > 0) {
+      const a1 = Math.ceil((chukum * k) / R.chukumMax), a2 = Math.ceil((chukum * k) / R.chukumMin);
+      rows.push(['Chukum (microestuco) saco 20 kg', `${fmt(chukum, 1)} m²`, a1 === a2 ? `${a1} sacos` : `${a1} a ${a2} sacos`]);
+    }
+    if (micro > 0) rows.push(['Microcemento saco 20 kg', `${fmt(micro, 1)} m²`, `${Math.ceil((micro * k) / R.micro)} sacos`]);
+    if (a.base === 'azulejo') {
+      const l = Math.ceil((total * k) / R.kimibond);
+      rows.push(['Puente de adherencia (Kimibond)', `${fmt(total, 1)} m²`, `${l} L · ${presentaciones(l)}`]);
+    }
+    const ls = Math.ceil((total * R.manos * k) / R.kimiacril);
+    rows.push(['Sellador acrílico (Kimiacril), 2 manos', `${fmt(total, 1)} m²`, `${ls} L · ${presentaciones(ls)}`]);
+
+    const notas = [];
+    if (a.agua === 'si') notas.push('Zona húmeda: agrega <b>sellador hidrofugante</b>. La cantidad depende de la porosidad; la ajustamos en tu cotización.');
+    if (micro > 0 && (m.piso || m.escalera)) notas.push('Pisos y escaleras: agrega <b>barniz de poliuretano</b> para resistir el paso; lo calculamos según el uso.');
+    if (a.base === 'viejo') notas.push('Recubrimiento viejo: hay que <b>retirarlo o lijarlo</b> antes de aplicar. Podemos hacerlo nosotros.');
+    if (a.base === 'nose') notas.push('Si no sabes cómo está la base, usa el <a href="diagnostico.html">diagnóstico de superficie</a> antes de comprar.');
+    if (a.base === 'azulejo') notas.push('Sobre azulejo: las juntas se rellenan y se usa malla de fibra de vidrio en los cambios de material.');
+
+    const kitTxt = chukum && micro ? 'Kit Chukum + Microcemento' : chukum ? 'Kit Chukum' : 'Kit Microcemento';
+    return {
+      title: `${fmt(total, 1)} m² · ${kitTxt}`,
+      subtitle: `Cantidades con ${R.desperdicio * 100} % de desperdicio. Tu proyecto entra en el escalón de precio <b>${esc(escalon(total))}</b>: entre más m², menor precio por bulto.`,
+      priority: total >= 25 ? 'ALTA' : 'MEDIA',
+      summary: rows.map((r) => `${r[0]}: ${r[2]}`),
+      html: `
+        <div class="box"><h3>Tu lista de material</h3>
+          <table class="qty"><thead><tr><th>Material</th><th>Superficie</th><th style="text-align:right">Cantidad</th></tr></thead>
+          <tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+          <p class="small" style="margin:10px 0 0">Rendimientos de las fichas técnicas del fabricante a 3 mm de espesor. Pueden variar con la nivelación de la base y la mano del aplicador.</p></div>
+        ${notas.length ? `<div class="box"><h3>Toma en cuenta</h3><ul>${notas.map((n) => `<li>${n}</li>`).join('')}</ul></div>` : ''}`,
+      promo: {
+        title: 'Kit completo + asesor',
+        text: `Compra tu <b>${esc(kitTxt)}</b> y te regalamos una <b>videollamada de 30 min con un técnico</b> para que lo apliques bien a la primera, más un <b>sellador de mantenimiento</b>.`,
+        cta: 'Quiero cotizar mi kit',
+      },
+    };
+  },
+});
+</script>
+</body>
+</html>
