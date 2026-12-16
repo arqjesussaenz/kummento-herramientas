@@ -12,7 +12,7 @@ window.KM_CONFIG = {
 
   // Dirección del Google Apps Script que guarda los contactos en una hoja de Google
   // (ver README.md). Si se deja vacío, los datos solo viajan por WhatsApp.
-  SHEET_URL: '',
+  SHEET_URL: 'https://script.google.com/macros/s/AKfycbyFK7m_3FsiBUDHnY0auWiyYdG2pO5IZBPkzak7WmB1EclJyTCPoyXuU0n_innr-68/exec',
 
   // Texto de vigencia de las promociones (PROFECO: siempre por escrito).
   VIGENCIA: 'Promoción válida hasta el 31 de diciembre de 2026. Condiciones por escrito en tu cotización.',
